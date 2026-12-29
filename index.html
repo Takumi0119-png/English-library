@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>English Library</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">MY PERSONAL STUDY SPACE</div><h1>English Library</h1></div>
+  <button class="icon-btn" id="settingsBtn" aria-label="設定">⚙</button>
+</header>
+<main>
+  <section class="toolbar">
+    <div><h2>My Library</h2><p id="countLabel">0 texts</p></div>
+    <button class="primary" id="addBtn">＋ 新しい教材</button>
+  </section>
+  <div class="search-wrap"><span>⌕</span><input id="search" placeholder="教材を検索..." autocomplete="off"></div>
+  <div id="library" class="library"></div>
+</main>
+
+<dialog id="editorDialog">
+  <form id="editorForm" method="dialog">
+    <div class="dialog-head"><div><div class="eyebrow">YOUR MATERIAL</div><h2 id="dialogTitle">新しい教材</h2></div><button type="button" class="icon-btn" id="closeEditor">✕</button></div>
+    <label>タイトル<input id="titleInput" required maxlength="100" placeholder="例：The History of English"></label>
+    <label>メモ・分類<input id="categoryInput" maxlength="80" placeholder="例：英検準1級 / 学校"></label>
+    <div class="section-head"><h3>英文と日本語訳</h3><button type="button" class="secondary small" id="addSentence">＋ 一文追加</button></div>
+    <div id="sentences"></div>
+    <div class="section-head"><h3>教材写真</h3><label class="secondary small file-button">＋ 写真を追加<input type="file" id="photoInput" accept="image/*" multiple hidden></label></div>
+    <div id="photoPreview" class="photo-grid"></div>
+    <div class="actions"><button type="button" class="secondary" id="cancelBtn">キャンセル</button><button type="submit" class="primary">保存する</button></div>
+  </form>
+</dialog>
+
+<dialog id="detailDialog">
+  <div class="dialog-head"><div><div class="eyebrow">MATERIAL</div><h2 id="detailTitle"></h2><p id="detailMeta" class="muted"></p></div><button class="icon-btn" id="closeDetail">✕</button></div>
+  <div id="detailBody"></div>
+  <div class="actions detail-actions"><button class="secondary" id="editMaterial">編集</button><button class="danger" id="deleteMaterial">削除</button></div>
+</dialog>
+
+<dialog id="settingsDialog">
+  <div class="dialog-head"><h2>設定</h2><button class="icon-btn" id="closeSettings">✕</button></div>
+  <p class="muted">現在の教材は、このブラウザ内に保存されます。</p>
+  <p class="notice">端末間で同期するクラウド保存・ログイン機能は次の開発段階で追加します。今は同じ端末・同じブラウザで利用してください。</p>
+  <div class="actions"><button class="secondary" id="exportBtn">データを書き出す</button><label class="secondary file-button">データを読み込む<input type="file" id="importInput" accept="application/json" hidden></label></div>
+</dialog>
+<script src="app.js"></script>
+</body></html>
